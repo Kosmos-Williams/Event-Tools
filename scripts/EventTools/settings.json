@@ -1,0 +1,35 @@
+{
+  "general": {
+    "lastSlot": 1,
+    "eventMenuSlotId": 20,
+    "delayMs": 1000,
+    "radius": 100,
+    "autoNotifyOnStart": true,
+    "autoNotifyVrOnStart": true,
+    "vrMessage": "Ув. игроки, началось мероприятие \"{name}\". Приз: {prize}. для участия /gotp"
+  },
+  "ui": {
+    "style": 0,
+    "styleLight": 1,
+    "customColor": [ 1, 0.388, 0 ],
+    "antialiasing": true,
+    "newYearTheme": true,
+    "syncedTools": true,
+    "particles": {
+      "alpha": 0.2,
+      "count": 40,
+      "enabled": true,
+      "icon": "DICE_D20",
+      "speed": 1,
+      "vector": 360
+    }
+  },
+  "upload": {
+    "bothostAutoSend": false,
+    "screensDir": "",
+    "autoShotEnabled": false
+  },
+  "updater": {
+    "autoCheck": true
+  }
+}

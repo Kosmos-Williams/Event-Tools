@@ -1,0 +1,83 @@
+name: Release and Sign (SignPath)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: 'Submit built installer to SignPath Foundation for signing'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sign:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build unsigned installer
+        run: npm run build
+
+      - name: Upload unsigned artifact
+        id: upload-unsigned-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eventtools-installer-unsigned
+          path: dist/EventToolsInstaller.exe
+          if-no-files-found: error
+
+      - name: Submit signing request to SignPath
+        if: ${{ (github.event_name == 'push' && vars.SIGNPATH_ORG_ID != '') || inputs.sign }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.upload-unsigned-artifact.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: ./signed-output
+
+      - name: Stage release files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ./release-files | Out-Null
+          if (Test-Path ./signed-output/EventToolsInstaller.exe) {
+            Copy-Item ./signed-output/* ./release-files/ -Force
+          } else {
+            Copy-Item ./dist/EventToolsInstaller.exe ./release-files/EventToolsInstaller.exe -Force
+          }
+          Copy-Item ./scripts/pc/eventtools.lua ./release-files/eventtools.lua -Force
+          Copy-Item ./scripts/mobile/eventtools_mobile.lua ./release-files/eventtools_mobile.lua -Force
+          Get-ChildItem ./release-files | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)" | Out-File -FilePath ./release-files/SHA256SUMS.txt -Append -Encoding utf8
+            Write-Output "$($_.Name) ($($_.Length) bytes) sha256=$h"
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./release-files/*
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', github.run_number) || github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

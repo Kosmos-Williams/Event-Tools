@@ -1,0 +1,95 @@
+{
+  "slot": 6,
+  "name": "Дамба",
+  "eventMenuSlotId": 20,
+  "prize": "20кк",
+  "rules": [
+    "У КАЖДОГО ПО ОДНОЙ ПОПЫТКЕ",
+    "У КАЖДОГО ПО ОДНОЙ ПОПЫТКЕ",
+    "У КАЖДОГО ПО ОДНОЙ ПОПЫТКЕ"
+  ],
+  "messages": {
+    "serverMessage": "Ув. игроки, проходит мероприятие \"{name}\". Приз: {prize}. /gotp",
+    "aoWinner": "Победитель мероприятия \"{name}\": {winner}. Приз: {prize}.",
+    "smpBinder": [
+      "У КАЖДОГО ПО ОДНОЙ ПОПЫТКЕ",
+      "У КАЖДОГО ПО ОДНОЙ ПОПЫТКЕ",
+      "У КАЖДОГО ПО ОДНОЙ ПОПЫТКЕ"
+    ]
+  },
+  "teleport": {
+    "playerLimit": 1,
+    "time": 100,
+    "password": "0",
+    "hp": 100,
+    "armour": 0,
+    "skin": 942,
+    "weaponMode": 0,
+    "repeatedTeleport": true,
+    "autoRepeatStart": false
+  },
+  "spawns": {
+    "count": 1,
+    "type": 0,
+    "replaceId": 1
+  },
+  "access": {
+    "onlyLauncher": true,
+    "allowDamage": false,
+    "accessoryEffects": false,
+    "guardEnabled": false,
+    "playerCollision": true,
+    "licenses": {
+      "air": false,
+      "auto": false,
+      "moto": true,
+      "water": false
+    }
+  },
+  "quick": {
+    "useWeapAll": false,
+    "useHpAll": false,
+    "useArmourAll": false,
+    "useFreezeAll": false,
+    "freezeMode": 0,
+    "useGunAll": false,
+    "weapons": [],
+    "useSkinAll": false,
+    "skinId": 0,
+    "useVehicle": true,
+    "carId": 522,
+    "includeSelf": false,
+    "giveAdminsSniper": false,
+    "giveAdminsUzi": false,
+    "finalEnabled": false,
+    "finalText": "Начинаем через 5 секунд после разморозки!",
+    "finalDelayMs": 5000
+  },
+  "protections": {
+    "antiGun": true,
+    "antiArmour": false,
+    "antiHp": false,
+    "antiDm": false,
+    "antiUnfreeze": false,
+    "autoSmp": false,
+    "autoSpawnCar": false,
+    "autoSpawnExitCar": false,
+    "hotPotato": false,
+    "hotPotatoSec": 30
+  },
+  "autoApply": {
+    "name": true,
+    "rules": true,
+    "spawns": true,
+    "spawnType": true,
+    "message": true,
+    "limit": true,
+    "teleportTime": true,
+    "password": true,
+    "hp": true,
+    "armour": true,
+    "skin": true,
+    "advanced": true,
+    "saveChanges": true
+  }
+}

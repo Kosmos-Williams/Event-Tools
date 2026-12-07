@@ -1,0 +1,223 @@
+.main-window {
+  -webkit-app-region: drag;
+  width: 1000px;
+  height: 600px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--active-bg-primary);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.person-container {
+  position: absolute;
+  width: 400px;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(
+    to top,
+    #31b850 0%,
+    #163620 44%,
+    var(--active-bg-primary) 100%
+  );
+  box-shadow: 0 0 16px var(--shadow-medium);
+  z-index: 50;
+}
+
+.main-window .main-content {
+  z-index: 100;
+  width: 541px;
+  height: 552px;
+  left: 434px;
+  top: 24px;
+  position: absolute;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  display: flex;
+}
+
+.header-title {
+  -webkit-app-region: drag !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 132px;
+}
+
+.header-title img {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.right-content {
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  display: flex;
+}
+
+.product-selection {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  display: flex;
+}
+
+.product-list {
+  display: flex;
+  align-items: center;
+}
+
+.product-container {
+  -webkit-app-region: no-drag !important;
+  width: 224px;
+  height: 74px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  background: var(--active-product);
+  border: 1px solid var(--active-product);
+  box-shadow: 0 2px 12px rgba(56, 201, 88, 0.35);
+  cursor: default;
+}
+
+.product-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-card-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.product-card-sub {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.product-container img {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+.direct-selection {
+  -webkit-app-region: no-drag;
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+  display: flex;
+  z-index: 150;
+}
+
+.direct-selection .folder-selector {
+  -webkit-app-region: no-drag !important;
+  width: 540px;
+  background: var(--active-bg-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+  cursor: pointer;
+  transition: border-color var(--animation-duration) var(--animation-timing);
+}
+
+.direct-selection .folder-selector:hover {
+  border-color: rgba(56, 201, 88, 0.55);
+}
+
+.folder-selector .directory-container {
+  -webkit-app-region: no-drag !important;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.directory-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.folder-selector .directory-container i {
+  font-size: 16px;
+  color: var(--text-tertiary);
+}
+
+#directory-path {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.directory-change-hint {
+  color: var(--text-disabled);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.folder-selector .folder-message {
+  align-self: stretch;
+  height: 26px;
+  background: var(--active-bg-tertiary);
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+
+.folder-selector .folder-message p {
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+}
+
+.folder-selector .folder-message i {
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.folder-selector .folder-message.state-ok i {
+  color: var(--active-product);
+}
+
+.folder-selector .folder-message.state-warn i {
+  color: var(--warning-color);
+}
+
+.folder-selector .folder-message.state-error i {
+  color: var(--error-color);
+}

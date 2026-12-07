@@ -1,0 +1,133 @@
+.dialog {
+  -webkit-app-region: no-drag !important;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  transition:
+    opacity var(--animation-duration) ease,
+    transform var(--animation-duration) ease;
+  border: 1px solid var(--border-primary);
+  min-width: 400px;
+  max-width: 500px;
+  width: auto;
+  padding: 14px 16px;
+  background: var(--active-bg-secondary);
+  border-radius: 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  overflow: hidden;
+  z-index: 1200;
+  box-shadow: 0 12px 32px var(--shadow-medium);
+}
+
+.dialog.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.dialog h1 {
+  margin: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 24px;
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.dialog .buttons-container {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.dialog .buttons-container button {
+  flex: 1 1 auto;
+  min-width: 120px;
+  background: var(--active-product);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all var(--animation-duration) var(--animation-timing);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dialog .buttons-container button i {
+  font-size: 14px;
+  margin-right: 4px;
+  color: inherit;
+  position: static;
+  z-index: auto;
+}
+
+.dialog .buttons-container button:hover {
+  background: var(--active-button-main-color-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.dialog .buttons-container button.secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.dialog .buttons-container button.secondary:hover {
+  background: var(--active-bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--active-product);
+}
+
+.dialog > i {
+  position: absolute;
+  pointer-events: none;
+  margin-bottom: 2px;
+  font-size: 230px;
+  z-index: -1;
+  color: var(--border-secondary);
+}
+
+.dialog span {
+  -webkit-app-region: no-drag !important;
+  width: 100%;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  word-wrap: break-word;
+  white-space: pre-line;
+  margin-bottom: 10px;
+}
+
+.dialog-overlay {
+  -webkit-app-region: no-drag !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1000px;
+  height: 600px;
+  background: var(--bg-overlay);
+  opacity: 0;
+  border-radius: 15px;
+  transition: opacity var(--animation-duration) ease;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+.dialog-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}

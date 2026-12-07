@@ -1,0 +1,30 @@
+:root {
+  --active-product: #38c958;
+  --active-button-main-color: rgba(56, 201, 88, 0.25);
+  --active-button-main-color-hover: rgba(56, 201, 88, 0.72);
+  --active-button-main-border-hover: #2eb843;
+
+  --active-bg-primary: #0c140f;
+  --active-bg-secondary: #15231a;
+  --active-bg-tertiary: #1d3023;
+
+  --warning-color: #f5b942;
+  --error-color: #ff5c5c;
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-tertiary: rgba(255, 255, 255, 0.65);
+  --text-disabled: rgba(255, 255, 255, 0.42);
+
+  --border-primary: rgba(255, 255, 255, 0.13);
+  --border-secondary: rgba(255, 255, 255, 0.08);
+
+  --shadow-light: rgba(0, 0, 0, 0.35);
+  --shadow-medium: rgba(0, 0, 0, 0.55);
+
+  --animation-duration: 0.2s;
+  --animation-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --animation-timing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --person-shift-x: 20px;
+}

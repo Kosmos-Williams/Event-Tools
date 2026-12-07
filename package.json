@@ -1,0 +1,55 @@
+{
+  "name": "event-tools-installer",
+  "productName": "Event Tools Installer",
+  "version": "1.0.6",
+  "description": "Open-source installer for Event Tools (SA-MP / Arizona RP MoonLoader utility)",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "author": "Kosmos_Williams",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/installer.test.mjs",
+    "build": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.eventtools.installer",
+    "productName": "Event Tools Installer",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "build/app.config.js",
+      "build/icons/icon.ico",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icons/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "EventToolsInstaller.exe",
+      "legalTrademarks": "Event Tools"
+    },
+    "portable": {
+      "artifactName": "EventToolsInstaller.exe"
+    },
+    "copyright": "Copyright © 2026 Kosmos_Williams (Event Tools)"
+  }
+}

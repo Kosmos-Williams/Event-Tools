@@ -1,0 +1,101 @@
+{
+  "slot": 20,
+  "name": "Снайперы",
+  "eventMenuSlotId": 20,
+  "prize": "20кк",
+  "rules": [
+    "Тимминг = спавн",
+    "Пополнение брони или здоровья = спавн",
+    "Удачи на мероприятии"
+  ],
+  "messages": {
+    "serverMessage": "Ув. игроки, проходит мероприятие \"{name}\". Приз: {prize}. /gotp",
+    "aoWinner": "Победитель мероприятия \"{name}\": {winner}. Приз: {prize}.",
+    "smpBinder": [
+      "Тимминг = спавн",
+      "Пополнение брони или здоровья = спавн",
+      "Удачи на мероприятии"
+    ]
+  },
+  "teleport": {
+    "playerLimit": 100,
+    "time": 100,
+    "password": "0",
+    "hp": 100,
+    "armour": 100,
+    "skin": 942,
+    "weaponMode": 0,
+    "repeatedTeleport": true,
+    "autoRepeatStart": false
+  },
+  "spawns": {
+    "count": 1,
+    "type": 1,
+    "replaceId": 1
+  },
+  "access": {
+    "onlyLauncher": true,
+    "allowDamage": true,
+    "accessoryEffects": false,
+    "guardEnabled": false,
+    "playerCollision": true,
+    "licenses": {
+      "air": false,
+      "auto": false,
+      "moto": false,
+      "water": false
+    }
+  },
+  "quick": {
+    "useWeapAll": true,
+    "useHpAll": true,
+    "useArmourAll": true,
+    "useFreezeAll": true,
+    "freezeMode": 2,
+    "useGunAll": true,
+    "weapons": [
+      {
+        "ammo": 500,
+        "delaySec": 0,
+        "id": 34
+      }
+    ],
+    "useSkinAll": false,
+    "skinId": 0,
+    "useVehicle": false,
+    "carId": 0,
+    "includeSelf": false,
+    "giveAdminsSniper": false,
+    "giveAdminsUzi": false,
+    "finalEnabled": true,
+    "finalText": "Начинаем через 5 секунд после разморозки!",
+    "finalDelayMs": 5000
+  },
+  "protections": {
+    "antiGun": true,
+    "antiArmour": true,
+    "antiHp": true,
+    "antiDm": false,
+    "antiUnfreeze": true,
+    "autoSmp": false,
+    "autoSpawnCar": false,
+    "autoSpawnExitCar": false,
+    "hotPotato": false,
+    "hotPotatoSec": 30
+  },
+  "autoApply": {
+    "name": true,
+    "rules": true,
+    "spawns": true,
+    "spawnType": true,
+    "message": true,
+    "limit": true,
+    "teleportTime": true,
+    "password": true,
+    "hp": true,
+    "armour": true,
+    "skin": true,
+    "advanced": true,
+    "saveChanges": true
+  }
+}

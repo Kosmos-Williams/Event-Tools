@@ -1,0 +1,10 @@
+node_modules/
+dist/
+signed-output/
+release_out*/
+.release_keys/
+*.pem
+bothost_key.txt
+*.log
+.DS_Store
+Thumbs.db

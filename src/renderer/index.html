@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <title>Event Tools Installer</title>
+    <link rel="stylesheet" href="./assets/fonts/fontawesome6/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/variables.css" />
+    <link rel="stylesheet" href="./assets/css/fonts.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/buttons.css" />
+    <link rel="stylesheet" href="./assets/css/components.css" />
+    <link rel="stylesheet" href="./assets/css/animations.css" />
+    <link rel="stylesheet" href="./assets/css/dialogs.css" />
+    <link rel="stylesheet" href="./assets/css/splash.css" />
+    <script src="./assets/js/audio.js"></script>
+    <script src="./assets/js/dom.js"></script>
+    <script src="./assets/js/dialog.js"></script>
+    <script src="./assets/js/main.js"></script>
+  </head>
+
+  <body>
+    <div id="splash-overlay" class="splash-overlay">
+      <div class="splash-container">
+        <div class="splash-logo">
+          <img
+            src="./assets/images/logos/eventtools-logo.png"
+            alt="Event Tools"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="main-window">
+      <div class="person-container">
+        <img
+          id="arizona-person"
+          class="background-person none"
+          src="./assets/images/persons/character.png"
+          alt="Arizona RP"
+        />
+      </div>
+
+      <div class="main-content">
+        <div class="header-title">
+          <img
+            src="./assets/images/logos/eventtools-logo.png"
+            alt="Event Tools"
+          />
+          <h1>Установка Event Tools</h1>
+        </div>
+
+        <div class="right-content">
+          <div class="product-selection">
+            <div class="text-description-container">
+              <h3>Ваш игровой проект</h3>
+              <span
+                >Установка скрипта Event Tools для вашего игрового проекта
+                Arizona RP</span
+              >
+            </div>
+            <div class="product-list">
+              <div id="arizona-product" class="product-container active">
+                <img
+                  src="./assets/images/logos/arizona.svg"
+                  alt="Arizona RP"
+                />
+                <div class="product-card-meta">
+                  <div class="product-card-title">Arizona RP</div>
+                  <div class="product-card-sub">Event Tools</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="direct-selection" class="direct-selection">
+            <div class="text-description-container">
+              <h3>Путь к корневой папке</h3>
+              <span
+                >Укажите путь к корневой папке, в которой установлена игра</span
+              >
+            </div>
+            <div id="folder-selector" class="folder-selector">
+              <div class="directory-container">
+                <div class="directory-left">
+                  <i class="fa-regular fa-folder"></i>
+                  <span id="directory-path">-</span>
+                </div>
+                <span class="directory-change-hint">Изменить</span>
+              </div>
+              <div id="folder-message" class="folder-message">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>Выберите папку с игрой</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="buttons-bottom-container-main">
+          <button
+            id="install-button"
+            class="main"
+            disabled
+          >
+            Установить
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="settings-backdrop"
+        class="settings-backdrop"
+      ></div>
+
+      <div class="top-control">
+        <div class="settings-control">
+          <button
+            id="settings-button"
+            class="control-button"
+            aria-expanded="false"
+            aria-controls="settings-menu"
+            title="Настройки"
+          >
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <div id="settings-menu" class="settings-menu">
+            <div class="settings-row">
+              <span>Звуки</span>
+              <div class="settings-sound-options">
+                <button
+                  id="sound-on-button"
+                  type="button"
+                  class="settings-sound-option active"
+                  aria-pressed="true"
+                >
+                  ВКЛ
+                </button>
+                <button
+                  id="sound-off-button"
+                  type="button"
+                  class="settings-sound-option"
+                  aria-pressed="false"
+                >
+                  ВЫКЛ
+                </button>
+              </div>
+            </div>
+            <button
+              id="open-logs-button"
+              type="button"
+              class="settings-logs-button"
+            >
+              <i class="fa-solid fa-folder-open"></i>
+              Поделиться логами
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="minimize-button"
+          class="control-button"
+          title="Свернуть"
+        >
+          <i class="fa-solid fa-window-minimize"></i>
+        </button>
+        <button
+          id="close-button"
+          class="control-button"
+          title="Закрыть"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

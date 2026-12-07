@@ -1,0 +1,96 @@
+{
+  "slot": 4,
+  "name": "Гонки",
+  "eventMenuSlotId": 20,
+  "prize": "50кк",
+  "rules": [
+    "Едьте по красным меткам, первый до зелёной побеждает",
+    "Таран, ДМ, срез трассы и помеха другим = спавн",
+    "Удачи на мероприятии"
+  ],
+  "messages": {
+    "serverMessage": "Ув. игроки, проходит мероприятие \"{name}\". Приз: {prize}. /gotp",
+    "aoWinner": "Победитель мероприятия \"{name}\": {winner}. Приз: {prize}.",
+    "smpBinder": [
+      "Приветствую на мероприятии \"Гонки\"!",
+      "Ваша задача - ехать по красным меткам, побеждает первый доехавший до зелёной метки.",
+      "Запрещено таранить, ДМить, срезать трассу и мешать другим = спавн.",
+      "Удачи на мероприятии!"
+    ]
+  },
+  "teleport": {
+    "playerLimit": 100,
+    "time": 100,
+    "password": "0",
+    "hp": 100,
+    "armour": 100,
+    "skin": 942,
+    "weaponMode": 0,
+    "repeatedTeleport": true,
+    "autoRepeatStart": false
+  },
+  "spawns": {
+    "count": 1,
+    "type": 0,
+    "replaceId": 1
+  },
+  "access": {
+    "onlyLauncher": true,
+    "allowDamage": false,
+    "accessoryEffects": false,
+    "guardEnabled": false,
+    "playerCollision": true,
+    "licenses": {
+      "air": false,
+      "auto": true,
+      "moto": false,
+      "water": false
+    }
+  },
+  "quick": {
+    "useWeapAll": false,
+    "useHpAll": false,
+    "useArmourAll": false,
+    "useFreezeAll": true,
+    "freezeMode": 2,
+    "useGunAll": false,
+    "weapons": [],
+    "useSkinAll": false,
+    "skinId": 0,
+    "useVehicle": true,
+    "carId": 444,
+    "includeSelf": false,
+    "giveAdminsSniper": false,
+    "giveAdminsUzi": false,
+    "finalEnabled": true,
+    "finalText": "Начинаем через 5 секунд после разморозки!",
+    "finalDelayMs": 5000
+  },
+  "protections": {
+    "antiGun": true,
+    "antiArmour": false,
+    "antiHp": false,
+    "antiDm": false,
+    "antiUnfreeze": true,
+    "autoSmp": false,
+    "autoSpawnCar": false,
+    "autoSpawnExitCar": false,
+    "hotPotato": false,
+    "hotPotatoSec": 30
+  },
+  "autoApply": {
+    "name": true,
+    "rules": true,
+    "spawns": true,
+    "spawnType": true,
+    "message": true,
+    "limit": true,
+    "teleportTime": true,
+    "password": true,
+    "hp": true,
+    "armour": true,
+    "skin": true,
+    "advanced": true,
+    "saveChanges": true
+  }
+}

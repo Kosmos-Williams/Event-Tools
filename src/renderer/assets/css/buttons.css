@@ -1,0 +1,220 @@
+button {
+  -webkit-app-region: no-drag !important;
+  letter-spacing: 0.4px;
+  padding: 14px 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 500;
+  transition: all var(--animation-duration) var(--animation-timing);
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+button [data-install-progress] {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  -webkit-app-region: no-drag !important;
+}
+
+button.main {
+  padding: 14px 56px !important;
+  color: #ffffff;
+  background: var(--active-product);
+  transition: all var(--animation-duration) var(--animation-timing);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+
+button.main:hover {
+  color: #ffffff;
+  background: var(--active-button-main-color-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--shadow-medium);
+}
+
+.top-control {
+  -webkit-app-region: no-drag !important;
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 300;
+}
+
+.settings-control {
+  -webkit-app-region: no-drag !important;
+  position: relative;
+}
+
+.settings-backdrop {
+  -webkit-app-region: no-drag !important;
+  position: absolute;
+  inset: 0;
+  z-index: 290;
+  display: none;
+}
+
+.settings-backdrop.open {
+  display: block;
+}
+
+.control-button {
+  background: var(--active-bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: 6px !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all var(--animation-duration) var(--animation-timing) !important;
+  color: var(--text-tertiary) !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.control-button:hover {
+  background: var(--active-bg-tertiary) !important;
+  color: var(--text-secondary) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px var(--shadow-light) !important;
+}
+
+.control-button:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 4px var(--shadow-light) !important;
+}
+
+.control-button i {
+  font-size: 14px;
+  pointer-events: none;
+  display: block;
+}
+
+.control-button:last-child:hover {
+  background: #dc3545 !important;
+  color: #ffffff !important;
+  border-color: #dc3545 !important;
+}
+
+.settings-menu {
+  -webkit-app-region: no-drag !important;
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: 270px;
+  padding: 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 7px;
+  background: var(--active-bg-secondary);
+  box-shadow: 0 8px 24px var(--shadow-medium);
+  z-index: 310;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: all var(--animation-duration) var(--animation-timing);
+}
+
+.settings-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+
+.settings-row > span {
+  color: var(--text-tertiary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-sound-options {
+  -webkit-app-region: no-drag !important;
+  width: 150px;
+  height: 28px;
+  padding: 2px;
+  display: flex;
+  gap: 2px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--active-bg-tertiary);
+}
+
+.settings-sound-option {
+  flex: 1;
+  height: 100%;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--text-tertiary) !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.settings-sound-option.active {
+  background: var(--active-product) !important;
+  color: var(--text-primary) !important;
+}
+
+.settings-logs-button {
+  width: 100%;
+  height: 28px;
+  margin-top: 10px;
+  padding: 0 8px;
+  gap: 6px;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--active-bg-tertiary);
+  color: var(--text-primary);
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.settings-logs-button:hover {
+  background: var(--active-product);
+  color: var(--text-primary);
+  border-color: var(--active-product);
+}
+
+.settings-logs-button i {
+  color: inherit;
+  font-size: 11px;
+}
+
+.buttons-bottom-container-main {
+  align-self: stretch;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  display: inline-flex;
+}
