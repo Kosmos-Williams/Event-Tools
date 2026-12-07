@@ -409,7 +409,7 @@ local LEGACY_INI_CANDIDATES = {
 }
 local LEGACY_UI_INI_PATH = WORK_DIR .. '/config/ao_event_manager_ru_ui.ini'
 
-local SCRIPT_VERSION = '1.0.5.1'
+local SCRIPT_VERSION = '1.0.5.2'
 local SCRIPT_PLATFORM = 'mobile'
 local SCRIPT_MANIFEST_SEQ = 13
 local SCRIPT_AUTHOR = 'Kosmos_Williams'

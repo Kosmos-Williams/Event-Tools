@@ -6,7 +6,7 @@
 
 - **Страница проекта и скачивания:** <https://arzcode.cc/eventtools>
 - **Версия скрипта для ПК:** `1.0.6.1` (`scripts/pc/eventtools.lua`)
-- **Версия скрипта для телефона:** `1.0.5.1` (`scripts/mobile/eventtools_mobile.lua`)
+- **Версия скрипта для телефона:** `1.0.5.2` (`scripts/mobile/eventtools_mobile.lua`)
 
 ---
 
@@ -14,7 +14,7 @@
 
 - `src/`, `build/`, `test/` — исходный код Electron-установщика для Windows (`EventToolsInstaller.exe`) с проверкой подписи манифеста ECDSA P-256, проверкой домена источника и SHA-256.
 - `scripts/pc/eventtools.lua` — открытый исходный код **Event Tools (ПК)** для MoonLoader 0.26+ (`1.0.6.1`).
-- `scripts/mobile/eventtools_mobile.lua` — открытый исходный код **Event Tools Mobile** для MonetLoader / NeoMLoader (`1.0.5.1`).
+- `scripts/mobile/eventtools_mobile.lua` — открытый исходный код **Event Tools Mobile** для MonetLoader / NeoMLoader (`1.0.5.2`).
 - `scripts/EventTools/` — стандартные пресеты мероприятий (`events/*.json`), база телепортов (`teleports.json`), база скинов (`skins.json`) и шаблоны настроек по умолчанию.
 
 ---

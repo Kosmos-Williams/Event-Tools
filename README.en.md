@@ -6,7 +6,7 @@ Open-source Electron desktop installer (`EventToolsInstaller.exe`) and Lua clien
 
 - **Download & Project Page:** <https://arzcode.cc/eventtools>
 - **PC Script Version:** `1.0.6.1` (`scripts/pc/eventtools.lua`)
-- **Mobile Script Version:** `1.0.5.1` (`scripts/mobile/eventtools_mobile.lua`)
+- **Mobile Script Version:** `1.0.5.2` (`scripts/mobile/eventtools_mobile.lua`)
 
 ---
 
@@ -14,7 +14,7 @@ Open-source Electron desktop installer (`EventToolsInstaller.exe`) and Lua clien
 
 - `src/`, `build/`, `test/` — Open-source Electron installer for Windows (`EventToolsInstaller.exe`), with ECDSA P-256 manifest verification, origin pinning, and SHA-256 verification.
 - `scripts/pc/eventtools.lua` — Clean Lua source of **Event Tools (PC)** for MoonLoader 0.26+ (`1.0.6.1`).
-- `scripts/mobile/eventtools_mobile.lua` — Clean Lua source of **Event Tools Mobile** for MonetLoader / NeoMLoader (`1.0.5.1`).
+- `scripts/mobile/eventtools_mobile.lua` — Clean Lua source of **Event Tools Mobile** for MonetLoader / NeoMLoader (`1.0.5.2`).
 - `scripts/EventTools/` — Default event presets (`events/*.json`), locations (`teleports.json`), skin database (`skins.json`), and default configuration templates.
 
 ---
