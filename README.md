@@ -85,4 +85,4 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
 
 ## Лицензия
 
-[ISC](LICENSE)
+[GNU GPL v3.0](LICENSE) (`GPL-3.0-only`) — любые модификации и производные сборки должны сохранять авторство и публиковаться с открытым исходным кодом под той же лицензией.

@@ -61,7 +61,8 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path ./release-files | Out-Null
-          if (Test-Path ./signed-output/EventToolsInstaller.exe) {
+          $isSigned = Test-Path ./signed-output/EventToolsInstaller.exe
+          if ($isSigned) {
             Copy-Item ./signed-output/* ./release-files/ -Force
           } else {
             Copy-Item ./dist/EventToolsInstaller.exe ./release-files/EventToolsInstaller.exe -Force
@@ -74,9 +75,39 @@ jobs:
             Write-Output "$($_.Name) ($($_.Length) bytes) sha256=$h"
           }
 
+          $pcRaw = Get-Content ./scripts/pc/eventtools.lua -Raw -Encoding UTF8
+          $mobRaw = Get-Content ./scripts/mobile/eventtools_mobile.lua -Raw -Encoding UTF8
+          $pcVer = if ($pcRaw -match "SCRIPT_VERSION\s*=\s*'([^']+)'") { $Matches[1] } else { 'unknown' }
+          $mobVer = if ($mobRaw -match "SCRIPT_VERSION\s*=\s*'([^']+)'") { $Matches[1] } else { 'unknown' }
+          $signStatus = if ($isSigned) { 'Signed via SignPath Foundation' } else { 'Unsigned build (pre-SignPath)' }
+
+          $notes = @(
+            '## Event Tools — Release Notes'
+            ''
+            '### Версии / Versions'
+            ('- **PC (`eventtools.lua`, MoonLoader 0.26+):** `' + $pcVer + '`')
+            ('- **Mobile (`eventtools_mobile.lua`, MonetLoader / NeoMLoader):** `' + $mobVer + '`')
+            ('- **Windows Installer (`EventToolsInstaller.exe`):** `' + $signStatus + '`')
+            ''
+            '### Файлы релиза / Included Files'
+            '- `EventToolsInstaller.exe` — портативный установщик для Windows / portable Windows installer'
+            ('- `eventtools.lua` — исходный код скрипта для ПК (`' + $pcVer + '`) / PC Lua source')
+            ('- `eventtools_mobile.lua` — исходный код скрипта для телефона (`' + $mobVer + '`) / Mobile Lua source')
+            '- `SHA256SUMS.txt` — контрольные суммы SHA-256 / SHA-256 checksums'
+            ''
+            '- **Сайт проекта / Project page:** <https://arzcode.cc/eventtools>'
+            '- **Лицензия / License:** GNU GPL v3.0 (`GPL-3.0-only`)'
+            ''
+            'Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).'
+          ) -join "`n"
+          $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+          [System.IO.File]::WriteAllText("$PWD/release-notes.md", $notes + "`n", $utf8NoBom)
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: Event Tools ${{ github.event_name == 'workflow_dispatch' && format('v{0}', github.run_number) || github.ref_name }}
+          body_path: ./release-notes.md
           files: ./release-files/*
           tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', github.run_number) || github.ref_name }}
         env:

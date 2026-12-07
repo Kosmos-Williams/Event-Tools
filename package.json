@@ -7,7 +7,7 @@
   "type": "module",
   "main": "src/main/main.js",
   "author": "Kosmos_Williams",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "scripts": {
     "start": "electron .",
     "test": "node test/installer.test.mjs",

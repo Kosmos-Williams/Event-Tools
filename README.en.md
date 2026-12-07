@@ -86,4 +86,4 @@ All official signed Windows binaries are built exclusively via GitHub Actions fr
 
 ## License
 
-[ISC](LICENSE)
+[GNU GPL v3.0](LICENSE) (`GPL-3.0-only`) — derivative works and redistributed builds must preserve attribution and remain open-source under the same license.
