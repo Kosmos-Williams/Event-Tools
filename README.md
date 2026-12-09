@@ -64,7 +64,7 @@ npm run build
 
 ## Политика конфиденциальности (Privacy policy)
 
-Ни установщик, ни клиентские скрипты не собирают фоновую телеметрию и не передают персональные данные без явного действия пользователя. Подробное описание всех опциональных и пользовательских сетевых запросов (`files.arzcode.cc`, `api.arztools.tech`, добровольная интеграция `arizona-event.bothost.tech`, чтение публичных Google-таблиц) приведено в [PRIVACY.md](PRIVACY.md).
+Event Tools **не собирает, не хранит и не передаёт персональные данные пользователей, аналитику или телеметрию**. Все сетевые обращения выполняются только по инициативе пользователя для загрузки публичных файлов обновлений, конфигов и каталога скинов (`files.arzcode.cc`, `api.arztools.tech`), чтения публичных Google-таблиц или добровольной отправки игрового отчёта на `arizona-event.bothost.tech` (отключена по умолчанию и требует личный API-ключ). Подробности — в [PRIVACY.md](PRIVACY.md).
 
 > This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 

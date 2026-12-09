@@ -66,8 +66,8 @@ The unsigned portable Windows executable is created at `dist/EventToolsInstaller
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
-- Full details on all optional / user-initiated network endpoints (`files.arzcode.cc`, `api.arztools.tech`, optional `arizona-event.bothost.tech` integration, and Google Sheets read-only check) are documented in [PRIVACY.md](PRIVACY.md).
-- Neither the installer nor the Lua scripts collect background telemetry or transmit personal system data.
+- Event Tools **does not collect, store, or transmit any personal user data, analytics, or telemetry**.
+- All network requests are strictly user-initiated to fetch public release files, configs, or skin metadata (`files.arzcode.cc`, `api.arztools.tech`), read public Google Sheets, or optionally send an in-game event report to `arizona-event.bothost.tech` (disabled by default, requires a user-supplied API key). Full details are in [PRIVACY.md](PRIVACY.md).
 
 ---
 
